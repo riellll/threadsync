@@ -14,9 +14,7 @@ const UserCard = ({ id, name, username, imgUrl, personType }) => {
               <img
                 src={imgUrl}
                 alt='user_logo'
-                // width={500}
-                // height={500}
-                className='w-12 h-auto rounded-full object-cover'
+                className='w-12 h-12 rounded-full object-cover'
               />
             </div>
     

@@ -55,7 +55,7 @@ export const sidebarLinks = [
     const days = Math.floor(hours / 24);
     const weeks = Math.floor(days / 7);
     const months = Math.floor(days / 30);
-    const years = Math.floor(days / 365);
+    const years = Math.floor(months / 365);
   
     if (seconds < 60) {
       return `now`;
@@ -67,6 +67,8 @@ export const sidebarLinks = [
       return `${days}d`;
     } else if (weeks < 12) {
       return `${weeks}w`;
+    } else if (months < 12) {
+      return `${months}mo`;
     } else {
       return `${years} years ago`;
     }

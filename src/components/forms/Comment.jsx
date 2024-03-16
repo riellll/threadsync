@@ -4,6 +4,11 @@ import { addCommentToThread } from "@/lib/actions/thread.action";
 import profile from "../../../public/assets/profile.svg";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@/components/ui/avatar"
 
 const Comment = ({ threadId, currentUserImg, currentUserId, threadAuthor}) => {
   const pathname = usePathname();
@@ -42,13 +47,11 @@ const Comment = ({ threadId, currentUserImg, currentUserId, threadAuthor}) => {
       </label>
       <div className="flex items-center px-3 py-3 bg-white border-y border-y-gray-300 dark:bg-black dark:border-y-gray-800">
         <div className="inline-flex justify-center p-2 text-gray-500 rounded-full dark:text-gray-400">
-          <Image
-            src={currentUserImg || profile}
-            alt="heart"
-            width={500}
-            height={500}
-            className="w-14 h-auto object-contain rounded-full"
-          />
+          <Avatar>
+              <AvatarImage asChild  src={currentUserImg || profile} alt="user_community_image">
+              <img src={currentUserImg || profile} alt='user photo' className="cursor-pointer"/>
+              </AvatarImage>
+          </Avatar>
         </div>
 
         <textarea

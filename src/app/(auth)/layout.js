@@ -9,8 +9,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
  return (
-    <html lang="en">
-      <body className='bg-black'>
+    <html lang="en" className="dark bg-black">
+      <body className="min-h-screen bg-black">
         <AuthProvider>
         {children}
         </AuthProvider>
